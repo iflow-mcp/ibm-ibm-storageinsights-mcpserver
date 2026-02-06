@@ -17,8 +17,8 @@ from typing import Optional, List
 from mcp import types
 from mcp.server.fastmcp import FastMCP
 
-from logger import setup_logger
-from utils import (
+from iflow_mcp_ibm_si_mcp_server_oss.logger import setup_logger
+from iflow_mcp_ibm_si_mcp_server_oss.utils import (
     IO_RATE_METRIC_TYPES,
     DATA_RATE_METRIC_TYPES,
     TRANSFER_SIZE_METRIC_TYPES,
@@ -26,7 +26,7 @@ from utils import (
     CPU_UTILIZATION_METRICS,
     CAPACITY_METRICS,
 )
-from utils import (
+from iflow_mcp_ibm_si_mcp_server_oss.utils import (
     resolve_tenant_id,
     call_ibm_storageinsights_api,
     SI_BASE_URL,
@@ -607,4 +607,9 @@ async def morning_cup_of_coffee() -> types.Prompt:
 
 
 if __name__ == "__main__":
+    server.run(transport="stdio")
+
+
+def main():
+    """Main entry point for the MCP server."""
     server.run(transport="stdio")

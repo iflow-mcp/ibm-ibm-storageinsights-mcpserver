@@ -23,17 +23,32 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SI_BASE_URL = os.getenv("SI_BASE_URL")
-SI_TENANT_ID = os.getenv("DEFAULT_SI_TENANT_ID")
-SI_API_KEY = os.getenv("DEFAULT_SI_API_KEY")
-CONFIG_FILE_PATH = os.getenv("CONFIG_FILE_PATH")
+SI_BASE_URL = os.getenv("SI_BASE_URL", "https://insights.ibm.com/restapi/v1")
+SI_TENANT_ID = os.getenv("DEFAULT_SI_TENANT_ID", "test_tenant_id")
+SI_API_KEY = os.getenv("DEFAULT_SI_API_KEY", "test_api_key")
+CONFIG_FILE_PATH = os.getenv("CONFIG_FILE_PATH", os.path.join(os.path.dirname(__file__), "config.json"))
 DURATION = "12h"
 
 # Load the default and additional tenant-api mappings in case if multi-tenant view is required
-additional_tenant_api_mapping = json.loads(os.getenv("ADDITIONAL_TENANT_API_MAPPING"))
+additional_tenant_api_mapping_str = os.getenv("ADDITIONAL_TENANT_API_MAPPING", "{}")
+try:
+    additional_tenant_api_mapping = json.loads(additional_tenant_api_mapping_str) if additional_tenant_api_mapping_str else {}
+except json.JSONDecodeError:
+    additional_tenant_api_mapping = {}
 
-with open(CONFIG_FILE_PATH) as file:
-    config = json.load(file)
+# Load config file with error handling
+try:
+    with open(CONFIG_FILE_PATH) as file:
+        config = json.load(file)
+except FileNotFoundError:
+    config = {
+        "io_metrics": [],
+        "data_rate_metrics": [],
+        "transfer_size_metrics": [],
+        "response_time_metrics": [],
+        "cpu_utilization_metrics": [],
+        "capacity_metrics": []
+    }
 
 
 def get_metric_names(group_name: str):

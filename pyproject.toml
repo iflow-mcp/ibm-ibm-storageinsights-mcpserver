@@ -1,5 +1,5 @@
 [project]
-name = "si-mcp-server-oss"
+name = "iflow-mcp_ibm-si-mcp-server-oss"
 version = "0.1.0"
 description = "An open-source MCP (Model Context Protocol) server for IBM Storage Insights, providing real-time observability for the data center. This server supports components such as Storage System Alerts, Notifications, Volume and System Details, Used/Usable Capacity tracking, and metric fetch (performance and capacity) for both storage systems and tenants."
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
     "python-dotenv>=1.1.0,<2.0.0",
 ]
 [project.scripts]
-si-mcp-server-oss = "si-mcp-server-oss.server:main"
+iflow-mcp_ibm-si-mcp-server-oss = "iflow_mcp_ibm_si_mcp_server_oss.server:main"
 
 [tool.uv]
 dev-dependencies = [

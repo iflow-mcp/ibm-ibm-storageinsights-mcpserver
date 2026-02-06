@@ -1,0 +1,2 @@
+[console_scripts]
+iflow-mcp_ibm-si-mcp-server-oss = iflow_mcp_ibm_si_mcp_server_oss.server:main
